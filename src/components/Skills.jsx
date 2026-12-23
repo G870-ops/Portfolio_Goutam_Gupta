@@ -54,10 +54,11 @@ const Skills = ({ skills = [] }) => {
   return (
     <section id="skills" className="py-20 px-4 max-w-7xl mx-auto">
       <div className="flex items-center gap-4 mb-10">
-        <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-cyber-cyan text-glow-cyan">
-          SKILLS_MATRIX
+        <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">02</span>
+        <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+          SKILLS_<span className="text-cyber-cyan text-glow-cyan">MATRIX</span>
         </h2>
-        <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan to-transparent opacity-40" />
+        <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
         <span className="font-orbitron text-xs text-cyber-green hidden sm:inline">
           SYS_METRICS_OPTIMAL
         </span>
@@ -68,9 +69,9 @@ const Skills = ({ skills = [] }) => {
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded text-xs font-orbitron font-semibold tracking-wider transition-all neo-clip ${selectedCategory === cat
+            className={`px-4 py-2 rounded-xl text-xs font-orbitron font-semibold tracking-wider transition-all ${selectedCategory === cat
               ? 'bg-cyber-cyan text-black shadow-glow-cyan'
-              : 'glass-panel text-gray-400 hover:text-cyber-cyan hover:border-cyber-cyan'
+              : 'glass-panel text-gray-400 hover:text-white hover:border-cyber-cyan/50'
               }`}
           >
             {cat}
@@ -88,11 +89,11 @@ const Skills = ({ skills = [] }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: index * 0.03 }}
-              className="glass-panel p-5 rounded hover:border-cyber-pink hover:shadow-glow-pink transition-all duration-300 relative group overflow-hidden"
+              className="surface-card p-5 hover:-translate-y-1 hover:border-cyber-pink/50 relative group overflow-hidden"
             >
               <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded bg-black/50 border border-cyber-cyan/30 text-cyber-cyan group-hover:text-cyber-pink group-hover:border-cyber-pink/50 transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-white/[0.04] border border-cyber-cyan/30 text-cyber-cyan group-hover:text-cyber-pink group-hover:border-cyber-pink/50 transition-colors">
                     <IconComponent className="w-4 h-4" />
                   </div>
                   <div>

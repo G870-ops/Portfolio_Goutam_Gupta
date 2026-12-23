@@ -96,10 +96,11 @@ const Projects = ({ projects = [], loading = false }) => {
   return (
     <section id="projects" className="py-20 px-4 max-w-7xl mx-auto">
       <div className="flex items-center gap-4 mb-6">
-        <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-cyber-cyan text-glow-cyan">
-          CORE_DEPLOYMENTS
+        <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">03</span>
+        <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+          CORE_<span className="text-cyber-cyan text-glow-cyan">DEPLOYMENTS</span>
         </h2>
-        <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan to-transparent opacity-40" />
+        <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
         <span className="font-orbitron text-xs text-cyber-pink hidden sm:inline">
           LIVE_MICROSERVICES
         </span>
@@ -122,10 +123,10 @@ const Projects = ({ projects = [], loading = false }) => {
                 setSelectedFilter(cat);
                 trackEvent('project_filter_changed', { category: cat });
               }}
-              className={`px-3 py-1.5 rounded text-xs font-orbitron font-semibold tracking-wider transition-all neo-clip ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-orbitron font-semibold tracking-wider transition-all ${
                 selectedFilter === cat
                   ? 'bg-cyber-cyan text-black shadow-glow-cyan'
-                  : 'glass-panel text-gray-400 hover:text-cyber-cyan hover:border-cyber-cyan'
+                  : 'glass-panel text-gray-400 hover:text-white hover:border-cyber-cyan/50'
               }`}
             >
               {cat}
@@ -140,7 +141,7 @@ const Projects = ({ projects = [], loading = false }) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by tech, keyword, title..."
-            className="w-full pl-9 pr-8 py-2 rounded bg-black/60 border border-white/10 text-white font-rajdhani text-sm placeholder-gray-500 outline-none focus:border-cyber-cyan focus:shadow-glow-cyan transition-all"
+            className="w-full pl-9 pr-8 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white font-rajdhani text-sm placeholder-gray-500 outline-none focus:border-cyber-cyan focus:shadow-glow-cyan transition-all"
           />
           {searchQuery && (
             <button
@@ -184,7 +185,7 @@ const Projects = ({ projects = [], loading = false }) => {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.3 }}
                 key={project._id || project.title}
-                className="glass-panel rounded overflow-hidden flex flex-col justify-between hover:border-cyber-cyan hover:shadow-glow-cyan transition-all duration-300 group"
+                className="surface-card overflow-hidden flex flex-col justify-between hover:-translate-y-1 group"
               >
                 <div>
                   <div className="relative h-48 w-full overflow-hidden bg-black/60">

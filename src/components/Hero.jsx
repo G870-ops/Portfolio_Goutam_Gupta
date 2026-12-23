@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Github, Linkedin, Download, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, Github, Linkedin, Download, Send, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import profileImage from '../assets/profile.jpg';
 
 const titles = [
   'Full-Stack MERN Developer',
-  'System Architect v4.0',
+  'System Architect',
   'Android App Engineer',
   'API & Cloud Specialist',
 ];
@@ -77,27 +77,28 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
     setBioStatus('SCANNING_HASH...');
     setTimeout(() => {
       setBioScanning(false);
-      setBioStatus(`VERIFIED_${displayName.replace(/\s+/g, '_').toUpperCase()}_`);
+      setBioStatus(`VERIFIED_${displayName.replace(/\s+/g, '_').toUpperCase()}`);
     }, 1200);
   };
 
   return (
-    <section id="hero" className="min-h-screen relative flex items-center justify-center pt-24 pb-16 px-4">
+    <section id="hero" className="min-h-screen relative flex items-center justify-center pt-28 pb-20 px-4">
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-cyber-cyan/10 blur-[140px] pointer-events-none" />
       <div className="max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
         <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
+          initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.55 }}
           className="relative mb-6 group cursor-pointer"
           onClick={handleBioScan}
         >
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyber-cyan via-cyber-pink to-cyber-green opacity-75 blur-md group-hover:opacity-100 group-hover:blur-lg transition duration-500 animate-pulse" />
+          <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyber-cyan via-cyber-pink to-cyber-green opacity-60 blur-lg group-hover:opacity-95 transition duration-500" />
           <img
             src={displayImg}
             alt={displayName}
-            className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-2 border-cyber-cyan shadow-glow-cyan transition-transform duration-500 group-hover:scale-105"
+            className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-2 border-white/20 shadow-2xl transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute bottom-1 right-1 bg-cyber-dark/90 px-2 py-0.5 rounded-full border border-cyber-green text-[10px] font-orbitron text-cyber-green flex items-center gap-1 shadow-glow-green">
+          <div className="absolute bottom-1 right-1 bg-[#03050a]/95 px-2.5 py-0.5 rounded-full border border-cyber-green/70 text-[10px] font-orbitron text-cyber-green flex items-center gap-1.5 shadow-glow-green">
             <span className="w-1.5 h-1.5 rounded-full bg-cyber-green animate-ping" />
             READY
           </div>
@@ -106,16 +107,16 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
         <motion.h1
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-orbitron text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-wider text-cyber-cyan text-glow-cyan mb-2"
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="font-orbitron text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight bg-gradient-to-r from-white via-cyber-cyan to-cyan-300 bg-clip-text text-transparent mb-3"
         >
           {displayName}
         </motion.h1>
 
-        <div className="h-10 flex items-center justify-center mb-6">
-          <span className="font-orbitron text-lg sm:text-2xl text-cyber-pink tracking-widest uppercase">
-            &gt; {displayText}
-            <span className="animate-pulse text-cyber-cyan">_</span>
+        <div className="h-9 flex items-center justify-center mb-5">
+          <span className="font-orbitron text-base sm:text-xl text-cyber-pink tracking-widest uppercase">
+            {displayText}
+            <span className="animate-pulse text-cyber-cyan ml-0.5">|</span>
           </span>
         </div>
 
@@ -126,16 +127,16 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-10"
+          transition={{ duration: 0.55, delay: 0.2 }}
+          className="flex flex-wrap items-center justify-center gap-3.5 mb-10"
         >
           <a
             href="#contact"
             onClick={onHireClick}
-            className="flex items-center gap-2 px-6 py-3 rounded bg-cyber-cyan text-black font-orbitron font-bold text-xs uppercase tracking-wider shadow-glow-cyan hover:scale-105 hover:bg-white transition-all neo-clip"
+            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyan-400 text-black font-orbitron font-bold text-xs uppercase tracking-wider shadow-glow-cyan hover:scale-[1.03] hover:brightness-110 transition-all"
           >
             <Send className="w-4 h-4" />
-            Hire Me / Transmit Inquiry
+            <span>Hire Me / Transmit Inquiry</span>
           </a>
           <a
             href="/Goutam_Gupta_Resume.pdf"
@@ -147,24 +148,24 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
                 onResumeClick();
               }
             }}
-            className="flex items-center gap-2 px-6 py-3 rounded border border-cyber-pink text-cyber-pink font-orbitron font-bold text-xs uppercase tracking-wider shadow-glow-pink hover:bg-cyber-pink hover:text-black transition-all neo-clip"
+            className="flex items-center gap-2 px-6 py-3.5 rounded-xl border border-cyber-pink/60 bg-cyber-pink/10 text-cyber-pink font-orbitron font-bold text-xs uppercase tracking-wider hover:bg-cyber-pink hover:text-black hover:shadow-glow-pink transition-all"
           >
             <Download className="w-4 h-4" />
-            Request Resume Dossier
+            <span>Request Resume Dossier</span>
           </a>
         </motion.div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-orbitron">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-orbitron">
           <a
             href={`mailto:${displayEmail}`}
-            className="flex items-center gap-2 px-3 py-1.5 rounded glass-panel hover:border-cyber-cyan text-gray-300 hover:text-cyber-cyan transition-colors"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-cyan/60 text-gray-300 hover:text-cyber-cyan transition-all"
           >
             <Mail className="w-3.5 h-3.5 text-cyber-cyan" />
             <span>{displayEmail}</span>
           </a>
           <a
             href={`tel:${displayPhone.replace(/[^0-9+]/g, '')}`}
-            className="flex items-center gap-2 px-3 py-1.5 rounded glass-panel hover:border-cyber-pink text-gray-300 hover:text-cyber-pink transition-colors"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-pink/60 text-gray-300 hover:text-cyber-pink transition-all"
           >
             <Phone className="w-3.5 h-3.5 text-cyber-pink" />
             <span>{displayPhone}</span>
@@ -173,27 +174,29 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
             href={displayGithub.startsWith('http') ? displayGithub : `https://${displayGithub}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-1.5 rounded glass-panel hover:border-cyber-cyan text-gray-300 hover:text-cyber-cyan transition-colors"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-cyan/60 text-gray-300 hover:text-cyber-cyan transition-all"
           >
             <Github className="w-3.5 h-3.5 text-cyber-cyan" />
             <span>{displayGithub.replace(/^https?:\/\/(www\.)?github\.com\/?/, '') || 'GitHub'}</span>
+            <ArrowUpRight className="w-3 h-3 opacity-60" />
           </a>
           <a
             href={displayLinkedin.startsWith('http') ? displayLinkedin : `https://${displayLinkedin}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-1.5 rounded glass-panel hover:border-cyber-pink text-gray-300 hover:text-cyber-pink transition-colors"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-pink/60 text-gray-300 hover:text-cyber-pink transition-all"
           >
             <Linkedin className="w-3.5 h-3.5 text-cyber-pink" />
             <span>LinkedIn</span>
+            <ArrowUpRight className="w-3 h-3 opacity-60" />
           </a>
         </div>
 
         <div
           onClick={handleBioScan}
-          className="mt-8 flex items-center gap-3 px-4 py-2 rounded border border-cyber-border bg-black/40 cursor-pointer hover:border-cyber-green transition-all"
+          className="mt-8 flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md cursor-pointer hover:border-cyber-green/50 transition-all"
         >
-          <div className={`w-3 h-3 rounded-full ${bioScanning ? 'bg-yellow-400 animate-ping' : 'bg-cyber-green shadow-glow-green'}`} />
+          <div className={`w-2.5 h-2.5 rounded-full ${bioScanning ? 'bg-yellow-400 animate-ping' : 'bg-cyber-green shadow-glow-green'}`} />
           <span className="font-orbitron text-[11px] text-gray-400">
             BIOMETRIC STATUS: <strong className={bioScanning ? 'text-yellow-400' : 'text-cyber-green'}>{bioStatus}</strong>
           </span>

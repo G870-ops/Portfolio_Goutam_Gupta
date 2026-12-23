@@ -1,95 +1,138 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, Shield, Cpu, Activity } from 'lucide-react';
+import { Shield, Menu, X, Palette } from 'lucide-react';
 
-const Navbar = ({ onOpenTerminal, onOpenAdmin, matrixColor, setMatrixColor, profile }) => {
-  const [latency, setLatency] = useState(24);
-  const [memory, setMemory] = useState(14.2);
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#testimonials', label: 'Reviews' },
+  { href: '#achievements', label: 'Achievements' },
+  { href: '#contact', label: 'Contact' },
+];
+
+const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, profile }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const logoName = profile?.name ? profile.name.trim().split(' ')[0].toUpperCase() : 'GOUTAM';
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setLatency(Math.floor(16 + Math.random() * 12));
-      setMemory(Number((13.8 + Math.random() * 1.5).toFixed(2)));
-    }, 3000);
-    return () => clearInterval(timer);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#020205]/90 backdrop-blur-md border-b border-cyber-border font-orbitron text-xs">
-      <div className="hidden md:flex justify-between items-center px-6 py-1.5 border-b border-white/5 text-[11px] text-gray-400">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-cyber-green shadow-glow-green animate-pulse" />
-          <span>HOST: <strong className="text-cyber-cyan">MAKAUT_NODE.04</strong></span>
-        </div>
-        <div className="flex items-center gap-6">
-          <div className="flex items-center gap-1">
-            <Activity className="w-3.5 h-3.5 text-cyber-cyan" />
-            <span>LATENCY: <strong className="text-cyber-cyan">{latency}ms</strong></span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Cpu className="w-3.5 h-3.5 text-cyber-pink" />
-            <span>MEM_ALLOC: <strong className="text-cyber-pink">{memory} GB</strong></span>
-          </div>
-          <span className="text-gray-500">MERN_ARCH: <strong className="text-white">v4.0.0-PROD</strong></span>
-        </div>
-      </div>
+    <header className="fixed top-0 left-0 w-full z-50">
+      <div
+        className="h-[2px] bg-gradient-to-r from-cyber-cyan via-cyber-pink to-cyber-green transition-all duration-150"
+        style={{ width: `${scrollProgress}%` }}
+      />
+      <nav
+        className={`w-full transition-all duration-300 font-orbitron text-xs ${
+          scrolled
+            ? 'bg-[#03050a]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
+            : 'bg-transparent border-b border-white/[0.04] backdrop-blur-md'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center gap-4">
+          <a href="#hero" className="flex items-center gap-2.5 group">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyber-cyan/20 to-cyber-pink/20 border border-cyber-cyan/40 flex items-center justify-center text-cyber-cyan font-black text-sm shadow-glow-cyan group-hover:scale-105 transition-transform">
+              {logoName.charAt(0)}
+            </span>
+            <span className="text-white font-black text-base sm:text-lg tracking-wider group-hover:text-cyber-cyan transition-colors">
+              {logoName}<span className="text-cyber-cyan">.DEV</span>
+            </span>
+          </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-        <a href="#hero" className="flex items-center gap-2 group">
-          <span className="text-cyber-cyan font-black text-lg tracking-wider group-hover:text-glow-cyan transition-all">
-            {logoName}<span className="text-cyber-pink">.DEV</span>
-          </span>
-          <span className="text-[10px] px-1.5 py-0.5 rounded border border-cyber-cyan/40 text-cyber-cyan hidden sm:inline">
-            SYS_ARCH
-          </span>
-        </a>
-
-        <div className="hidden lg:flex items-center gap-6 text-gray-300 font-rajdhani text-sm font-semibold tracking-wider">
-          <a href="#about" className="hover:text-cyber-cyan transition-colors">ABOUT</a>
-          <a href="#skills" className="hover:text-cyber-cyan transition-colors">SKILLS</a>
-          <a href="#projects" className="hover:text-cyber-cyan transition-colors">PROJECTS</a>
-          <a href="#testimonials" className="hover:text-cyber-cyan transition-colors">REVIEWS</a>
-          <a href="#achievements" className="hover:text-cyber-cyan transition-colors">ACHIEVEMENTS</a>
-          <a href="#contact" className="hover:text-cyber-cyan transition-colors">CONTACT</a>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded bg-black/40 border border-white/10">
-            <button
-              onClick={() => setMatrixColor('#00f3ff')}
-              aria-label="Cyan Matrix"
-              className={`w-3 h-3 rounded-full bg-cyan-400 transition-transform ${matrixColor === '#00f3ff' ? 'scale-125 ring-2 ring-cyan-300' : 'opacity-60'}`}
-            />
-            <button
-              onClick={() => setMatrixColor('#ff00ff')}
-              aria-label="Pink Matrix"
-              className={`w-3 h-3 rounded-full bg-pink-500 transition-transform ${matrixColor === '#ff00ff' ? 'scale-125 ring-2 ring-pink-300' : 'opacity-60'}`}
-            />
-            <button
-              onClick={() => setMatrixColor('#39ff14')}
-              aria-label="Green Matrix"
-              className={`w-3 h-3 rounded-full bg-green-400 transition-transform ${matrixColor === '#39ff14' ? 'scale-125 ring-2 ring-green-300' : 'opacity-60'}`}
-            />
+          <div className="hidden lg:flex items-center gap-1 px-2 py-1 rounded-full bg-white/[0.03] border border-white/[0.07] font-rajdhani text-sm font-semibold tracking-wider">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/[0.07] transition-all"
+              >
+                {link.label.toUpperCase()}
+              </a>
+            ))}
           </div>
 
-          <button
-            onClick={onOpenTerminal}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-black font-semibold transition-all neo-clip"
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">TERMINAL</span>
-          </button>
+          <div className="flex items-center gap-2.5">
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
+              <button
+                onClick={() => setMatrixColor('#00f3ff')}
+                aria-label="Cyan Theme"
+                className={`w-2.5 h-2.5 rounded-full bg-cyan-400 transition-transform ${
+                  matrixColor === '#00f3ff' ? 'scale-125 ring-2 ring-cyan-300/70' : 'opacity-50 hover:opacity-90'
+                }`}
+              />
+              <button
+                onClick={() => setMatrixColor('#ff00ff')}
+                aria-label="Pink Theme"
+                className={`w-2.5 h-2.5 rounded-full bg-pink-500 transition-transform ${
+                  matrixColor === '#ff00ff' ? 'scale-125 ring-2 ring-pink-300/70' : 'opacity-50 hover:opacity-90'
+                }`}
+              />
+              <button
+                onClick={() => setMatrixColor('#39ff14')}
+                aria-label="Green Theme"
+                className={`w-2.5 h-2.5 rounded-full bg-green-400 transition-transform ${
+                  matrixColor === '#39ff14' ? 'scale-125 ring-2 ring-green-300/70' : 'opacity-50 hover:opacity-90'
+                }`}
+              />
+            </div>
 
-          <button
-            onClick={onOpenAdmin}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-cyber-pink text-cyber-pink hover:bg-cyber-pink hover:text-black font-semibold transition-all neo-clip"
-          >
-            <Shield className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">ADMIN</span>
-          </button>
+            <button
+              onClick={onOpenBgStudio}
+              aria-label="Customize Background"
+              title="Customize background color, image or video"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-cyber-cyan/40 bg-cyber-cyan/10 text-cyber-cyan hover:bg-cyber-cyan hover:text-black font-semibold transition-all"
+            >
+              <Palette className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">BG</span>
+            </button>
+
+            <button
+              onClick={onOpenAdmin}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-cyber-pink/50 bg-cyber-pink/10 text-cyber-pink hover:bg-cyber-pink hover:text-black font-semibold transition-all"
+            >
+              <Shield className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">ADMIN</span>
+            </button>
+
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              className="lg:hidden p-2 rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 hover:text-cyber-cyan hover:border-cyber-cyan/40 transition-colors"
+            >
+              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
-      </div>
-    </nav>
+
+        {mobileOpen && (
+          <div className="lg:hidden px-4 pb-4 pt-2 border-t border-white/10 bg-[#050814]/95 backdrop-blur-xl">
+            <div className="grid grid-cols-2 gap-2 font-rajdhani text-sm font-semibold">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.06] text-gray-200 hover:text-cyber-cyan hover:border-cyber-cyan/40 transition-all text-center"
+                >
+                  {link.label.toUpperCase()}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
   );
 };
 

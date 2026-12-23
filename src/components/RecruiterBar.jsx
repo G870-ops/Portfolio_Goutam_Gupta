@@ -65,11 +65,10 @@ const RecruiterBar = ({ onOpenResume, onHireClick }) => {
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 justify-center">
               <button
                 onClick={handleCopyEmail}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-orbitron font-semibold tracking-wider transition-all neo-clip ${
-                  copied
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-orbitron font-semibold tracking-wider transition-all neo-clip ${copied
                     ? 'bg-cyber-green text-black shadow-glow-green'
                     : 'bg-black/60 border border-white/20 text-gray-200 hover:text-cyber-cyan hover:border-cyber-cyan'
-                }`}
+                  }`}
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5 text-cyber-cyan" />}
                 <span>{copied ? 'EMAIL COPIED' : 'COPY EMAIL'}</span>
@@ -96,7 +95,7 @@ const RecruiterBar = ({ onOpenResume, onHireClick }) => {
 
             <div className="hidden md:flex items-center gap-2 pl-2 text-[10px] font-mono text-gray-400">
               <Sparkles className="w-3 h-3 text-yellow-400" />
-              <span>FAST-TRACK HIRING ACCESS</span>
+              <span> HIRING ACCESS</span>
             </div>
 
             <button

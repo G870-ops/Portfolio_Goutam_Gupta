@@ -295,9 +295,10 @@ const Testimonials = () => {
     <section id="testimonials" className="py-20 px-4 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <MessageSquare className="w-6 h-6 text-cyber-cyan flex-shrink-0" />
-          <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-cyber-cyan text-glow-cyan">
-            CLIENT_TRANSMISSIONS
+          <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">04</span>
+          <MessageSquare className="w-5 h-5 text-cyber-cyan flex-shrink-0" />
+          <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+            CLIENT_<span className="text-cyber-cyan text-glow-cyan">TRANSMISSIONS</span>
           </h2>
           <span className="font-orbitron text-xs text-cyber-pink hidden md:inline ml-2">
             REAL_VERIFIED_FEEDBACK
@@ -309,7 +310,7 @@ const Testimonials = () => {
             setIsModalOpen(true);
             setFormStatus({ success: false, error: null, message: '' });
           }}
-          className="flex items-center gap-1.5 px-4 py-2 rounded bg-cyber-cyan text-black font-orbitron font-bold text-xs uppercase tracking-wider shadow-glow-cyan hover:bg-white hover:scale-105 transition-all neo-clip self-start sm:self-auto"
+          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyber-cyan text-black font-orbitron font-bold text-xs uppercase tracking-wider shadow-glow-cyan hover:bg-white hover:scale-[1.03] transition-all self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>TRANSMIT REVIEW</span>
@@ -321,7 +322,7 @@ const Testimonials = () => {
       </p>
 
       {reviews.length === 0 ? (
-        <div className="glass-panel rounded p-8 sm:p-12 text-center border border-white/10 max-w-2xl mx-auto space-y-4">
+        <div className="surface-card p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-4">
           <div className="w-14 h-14 mx-auto rounded-full bg-cyan-950/40 border border-cyber-cyan/50 flex items-center justify-center text-cyber-cyan shadow-glow-cyan">
             <MessageSquare className="w-6 h-6" />
           </div>

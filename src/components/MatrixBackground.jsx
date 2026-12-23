@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-const MatrixBackground = ({ color = '#00f3ff' }) => {
+const MatrixBackground = ({ color = '#00f3ff', opacity = 0.14 }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -8,24 +8,28 @@ const MatrixBackground = ({ color = '#00f3ff' }) => {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let drops = [];
+    const fontSize = 14;
+    const chars = '01ABCDEFHIJKLMNOPRSTUVWXYZ0123456789</>{}[]=;*#';
 
     const handleResize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      const columns = Math.max(1, Math.floor(canvas.width / fontSize));
+      drops = Array(columns).fill(1);
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
 
-    const chars = '01ABCDEFHIJKLMNOPRSTUVWXYZ0123456789</>{}[]=;*#';
-    const fontSize = 14;
-    const columns = Math.floor(canvas.width / fontSize);
-    const drops = Array(columns).fill(1);
-
     const render = () => {
-      ctx.fillStyle = 'rgba(2, 2, 5, 0.08)';
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = color;
       ctx.font = `${fontSize}px monospace`;
 
@@ -51,7 +55,8 @@ const MatrixBackground = ({ color = '#00f3ff' }) => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-25"
+      style={{ opacity }}
+      className="fixed inset-0 pointer-events-none z-[3] transition-opacity duration-300"
     />
   );
 };
