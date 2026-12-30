@@ -94,10 +94,10 @@ const Projects = ({ projects = [], loading = false }) => {
   };
 
   return (
-    <section id="projects" className="py-20 px-4 max-w-7xl mx-auto">
-      <div className="flex items-center gap-4 mb-6">
+    <section id="projects" className="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+      <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
         <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">03</span>
-        <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+        <h2 className="font-orbitron text-xl sm:text-3xl font-bold uppercase tracking-wider text-white">
           CORE_<span className="text-cyber-cyan text-glow-cyan">DEPLOYMENTS</span>
         </h2>
         <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
@@ -106,13 +106,13 @@ const Projects = ({ projects = [], loading = false }) => {
         </span>
       </div>
 
-      <p className="text-gray-400 font-rajdhani text-base mb-8 max-w-3xl">
+      <p className="text-gray-400 font-rajdhani text-sm sm:text-base mb-6 sm:mb-8 max-w-3xl">
         Production-grade full-stack ecosystems, edge AI integrations, and mobile architectures dynamically served from MongoDB Atlas REST pipelines with audited system design case studies.
       </p>
 
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-orbitron text-gray-500 mr-1">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 sm:mb-10">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+          <div className="hidden sm:flex items-center gap-1.5 text-xs font-orbitron text-gray-500 mr-1">
             <Filter className="w-3.5 h-3.5 text-cyber-cyan" />
             <span>FILTER:</span>
           </div>
@@ -123,7 +123,7 @@ const Projects = ({ projects = [], loading = false }) => {
                 setSelectedFilter(cat);
                 trackEvent('project_filter_changed', { category: cat });
               }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-orbitron font-semibold tracking-wider transition-all ${
+              className={`flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-orbitron font-semibold tracking-wider transition-all ${
                 selectedFilter === cat
                   ? 'bg-cyber-cyan text-black shadow-glow-cyan'
                   : 'glass-panel text-gray-400 hover:text-white hover:border-cyber-cyan/50'
@@ -154,7 +154,7 @@ const Projects = ({ projects = [], loading = false }) => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs font-mono text-gray-400 mb-6 px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono text-gray-400 mb-5 sm:mb-6 px-1">
         <span>SHOWING {filteredProjects.length} OF {projects.length} DEPLOYMENT NODES</span>
         {searchQuery && (
           <span className="text-cyber-cyan">QUERY: "{searchQuery}"</span>
@@ -175,7 +175,7 @@ const Projects = ({ projects = [], loading = false }) => {
       )}
 
       {!loading && (
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <AnimatePresence>
             {filteredProjects.map((project) => (
               <motion.div

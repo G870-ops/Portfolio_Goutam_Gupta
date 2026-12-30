@@ -150,27 +150,27 @@ const ProjectCaseStudyModal = ({ project, isOpen, onClose }) => {
         className="w-full max-w-5xl h-[94vh] max-h-[900px] bg-[#070914] border border-cyber-cyan/50 rounded-lg shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-4 bg-cyan-950/20 border-b border-cyber-cyan/30 flex items-center justify-between flex-shrink-0">
-          <div className="flex items-center gap-3">
+        <div className="px-3.5 sm:px-5 py-3 sm:py-4 bg-cyan-950/20 border-b border-cyber-cyan/30 flex items-center justify-between gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               onClick={handleBackToProjects}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-black font-orbitron font-bold text-xs uppercase tracking-wider transition-all neo-clip shadow-glow-cyan"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-black font-orbitron font-bold text-xs uppercase tracking-wider transition-all neo-clip shadow-glow-cyan flex-shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">BACK TO PROJECTS</span>
               <span className="sm:hidden">BACK</span>
             </button>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-orbitron font-bold text-white text-sm sm:text-base tracking-wide">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-orbitron font-bold text-white text-xs sm:text-base tracking-wide truncate">
                   {project.title}
                 </h3>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-black border border-cyber-cyan/40 text-cyber-cyan font-orbitron">
+                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded bg-black border border-cyber-cyan/40 text-cyber-cyan font-orbitron">
                   {project.category || 'Architecture Dossier'}
                 </span>
               </div>
-              <p className="text-[11px] font-mono text-gray-400 mt-0.5">
-                DEEP CASE STUDY // SYSTEM DESIGN &amp; REASONING MATRIX
+              <p className="text-[10px] sm:text-[11px] font-mono text-gray-400 mt-0.5 truncate">
+                DEEP CASE STUDY // SYSTEM DESIGN
               </p>
             </div>
           </div>
@@ -386,8 +386,8 @@ const ProjectCaseStudyModal = ({ project, isOpen, onClose }) => {
           </div>
         </div>
 
-        <div className="px-5 py-3 bg-black/80 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="px-4 sm:px-5 py-3 bg-black/80 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

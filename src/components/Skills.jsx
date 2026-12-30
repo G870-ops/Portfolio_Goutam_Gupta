@@ -52,10 +52,10 @@ const Skills = ({ skills = [] }) => {
       : displayList.filter((s) => s.category === selectedCategory);
 
   return (
-    <section id="skills" className="py-20 px-4 max-w-7xl mx-auto">
-      <div className="flex items-center gap-4 mb-10">
+    <section id="skills" className="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+      <div className="flex items-center gap-3 sm:gap-4 mb-7 sm:mb-10">
         <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">02</span>
-        <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+        <h2 className="font-orbitron text-xl sm:text-3xl font-bold uppercase tracking-wider text-white">
           SKILLS_<span className="text-cyber-cyan text-glow-cyan">MATRIX</span>
         </h2>
         <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
@@ -64,12 +64,12 @@ const Skills = ({ skills = [] }) => {
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-10">
+      <div className="flex flex-nowrap sm:flex-wrap gap-2 mb-7 sm:mb-10 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded-xl text-xs font-orbitron font-semibold tracking-wider transition-all ${selectedCategory === cat
+            className={`flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-orbitron font-semibold tracking-wider transition-all ${selectedCategory === cat
               ? 'bg-cyber-cyan text-black shadow-glow-cyan'
               : 'glass-panel text-gray-400 hover:text-white hover:border-cyber-cyan/50'
               }`}
@@ -79,7 +79,7 @@ const Skills = ({ skills = [] }) => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
         {filtered.map((skill, index) => {
           const IconComponent = categoryIcons[skill.category] || Code;
           return (

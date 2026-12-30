@@ -301,7 +301,7 @@ function App() {
 
   return (
     <div
-      className="min-h-screen text-[#e5e7eb] relative selection:bg-cyan-500 selection:text-black"
+      className="min-h-screen text-[#e5e7eb] relative overflow-x-hidden selection:bg-cyan-500 selection:text-black"
       style={{
         backgroundColor:
           (bgSettings.bgType === 'image' || bgSettings.bgType === 'video') && activeBgMediaSrc
@@ -326,10 +326,10 @@ function App() {
       <main className="relative z-10">
         <Hero onHireClick={() => { }} onResumeClick={() => setResumeOpen(true)} profile={profile} />
 
-        <section id="about" className="py-20 px-4 max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-10">
+        <section id="about" className="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+          <div className="flex items-center gap-3 sm:gap-4 mb-7 sm:mb-10">
             <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">01</span>
-            <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+            <h2 className="font-orbitron text-xl sm:text-3xl font-bold uppercase tracking-wider text-white">
               SYSTEM_<span className="text-cyber-cyan text-glow-cyan">PROFILE</span>
             </h2>
             <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
@@ -338,8 +338,8 @@ function App() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="surface-card p-7 hover:-translate-y-1">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="surface-card p-5 sm:p-7 hover:-translate-y-1">
               <div className="w-10 h-1 rounded-full bg-cyber-cyan mb-4" />
               <h3 className="font-orbitron text-base font-bold text-cyber-cyan mb-2.5">
                 Core Specialization
@@ -349,7 +349,7 @@ function App() {
               </p>
             </div>
 
-            <div className="surface-card p-7 hover:-translate-y-1 hover:border-cyber-pink/40">
+            <div className="surface-card p-5 sm:p-7 hover:-translate-y-1 hover:border-cyber-pink/40">
               <div className="w-10 h-1 rounded-full bg-cyber-pink mb-4" />
               <h3 className="font-orbitron text-base font-bold text-cyber-pink mb-2.5">
                 Edge AI &amp; Mobile Engineering
@@ -359,7 +359,7 @@ function App() {
               </p>
             </div>
 
-            <div className="surface-card p-7 hover:-translate-y-1 hover:border-cyber-green/40">
+            <div className="surface-card p-5 sm:p-7 hover:-translate-y-1 hover:border-cyber-green/40">
               <div className="w-10 h-1 rounded-full bg-cyber-green mb-4" />
               <h3 className="font-orbitron text-base font-bold text-cyber-green mb-2.5">
                 Engineering Tenets
@@ -377,10 +377,10 @@ function App() {
 
         <Testimonials />
 
-        <section id="achievements" className="py-20 px-4 max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-10">
+        <section id="achievements" className="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+          <div className="flex items-center gap-3 sm:gap-4 mb-7 sm:mb-10">
             <span className="font-mono text-xs text-yellow-400/80 px-2.5 py-1 rounded-lg bg-yellow-400/10 border border-yellow-400/20">05</span>
-            <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+            <h2 className="font-orbitron text-lg sm:text-3xl font-bold uppercase tracking-wider text-white truncate">
               MISSION_<span className="text-cyber-cyan text-glow-cyan">ACCOMPLISHMENTS</span>
             </h2>
             <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
@@ -389,8 +389,8 @@ function App() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="surface-card p-6 hover:-translate-y-1 hover:border-yellow-400/50">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="surface-card p-5 sm:p-6 hover:-translate-y-1 hover:border-yellow-400/50">
               <div className="flex items-center gap-2 text-yellow-400 font-orbitron font-bold text-sm mb-3">
                 <Trophy className="w-4 h-4" />
                 <span>ROBO FIGHT COMPETITION</span>
@@ -431,16 +431,38 @@ function App() {
           </div>
         </section>
 
-        <section id="academic" className="py-16 px-4 max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-8">
+        <section id="academic" className="py-14 sm:py-16 px-4 max-w-7xl mx-auto">
+          <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
             <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">06</span>
-            <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+            <h2 className="font-orbitron text-xl sm:text-3xl font-bold uppercase tracking-wider text-white">
               ACADEMIC_<span className="text-cyber-cyan text-glow-cyan">LOGS</span>
             </h2>
             <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
           </div>
 
-          <div className="surface-card overflow-x-auto">
+          <div className="sm:hidden space-y-3">
+            {[
+              { degree: 'B. Tech in Information Technology', inst: 'KGEC (M.A.K.A.U.T)', year: '2026', score: '6.61 CGPA' },
+              { degree: 'Diploma in ETCE', inst: 'Purulia Polytechnic (W.B.S.C.T.E)', year: '2023', score: '79.9%' },
+              { degree: 'Higher Secondary (10+2)', inst: 'Sodepur Colliery High School (W.B.C.H.S.E)', year: '2020', score: '84.4%' },
+              { degree: 'Secondary Education (10th)', inst: 'Sodepur Colliery High School (W.B.B.S.E)', year: '2018', score: '59.86%' },
+            ].map((row) => (
+              <div key={row.degree} className="surface-card p-4 space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-rajdhani font-bold text-white text-base leading-snug">{row.degree}</h3>
+                  <span className="px-2 py-0.5 rounded-lg bg-cyber-green/10 border border-cyber-green/30 text-cyber-green font-mono text-xs font-bold flex-shrink-0">
+                    {row.score}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-xs font-rajdhani text-gray-400">
+                  <span>{row.inst}</span>
+                  <span className="text-cyber-cyan font-mono flex-shrink-0">{row.year}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden sm:block surface-card overflow-x-auto">
             <table className="w-full text-left font-rajdhani text-base">
               <thead className="bg-white/[0.03] border-b border-white/10 text-cyber-cyan font-orbitron text-xs">
                 <tr>

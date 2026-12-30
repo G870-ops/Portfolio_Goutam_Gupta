@@ -43,7 +43,7 @@ const RecruiterBar = ({ onOpenResume, onHireClick }) => {
   return (
     <aside
       aria-label="Recruiter quick access bar"
-      className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 max-w-[calc(100vw-2rem)] pointer-events-none"
+      className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 flex flex-col items-end gap-2 w-[calc(100vw-1.5rem)] sm:w-auto max-w-[calc(100vw-1.5rem)] pointer-events-none"
     >
       <AnimatePresence>
         {isOpen && (
@@ -52,7 +52,7 @@ const RecruiterBar = ({ onOpenResume, onHireClick }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto glass-panel rounded-2xl sm:rounded-full px-3 sm:px-5 py-2.5 shadow-2xl border border-cyber-cyan/50 backdrop-blur-xl flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-2 sm:gap-4"
+            className="pointer-events-auto w-full sm:w-auto glass-panel rounded-2xl sm:rounded-full p-3 sm:px-5 sm:py-2.5 shadow-2xl border border-cyber-cyan/50 backdrop-blur-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4"
           >
             <div className="hidden lg:flex items-center gap-2 pr-3 border-r border-white/10 text-xs font-orbitron">
               <span className="w-2 h-2 rounded-full bg-cyber-green animate-ping" />
@@ -62,10 +62,10 @@ const RecruiterBar = ({ onOpenResume, onHireClick }) => {
               </span>
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 justify-center">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 justify-center">
               <button
                 onClick={handleCopyEmail}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-orbitron font-semibold tracking-wider transition-all neo-clip ${copied
+                className={`flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-xs font-orbitron font-semibold tracking-wider transition-all ${copied
                     ? 'bg-cyber-green text-black shadow-glow-green'
                     : 'bg-black/60 border border-white/20 text-gray-200 hover:text-cyber-cyan hover:border-cyber-cyan'
                   }`}
@@ -76,7 +76,7 @@ const RecruiterBar = ({ onOpenResume, onHireClick }) => {
 
               <button
                 onClick={handleOpenResume}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyber-cyan text-black hover:bg-white text-xs font-orbitron font-bold tracking-wider shadow-glow-cyan transition-all neo-clip"
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-xl sm:rounded-full bg-cyber-cyan text-black hover:bg-white text-xs font-orbitron font-bold tracking-wider shadow-glow-cyan transition-all"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>RESUME DOSSIER</span>
@@ -84,24 +84,35 @@ const RecruiterBar = ({ onOpenResume, onHireClick }) => {
 
               <a
                 href="#contact"
-                onClick={onHireClick}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-cyber-pink text-cyber-pink hover:bg-cyber-pink hover:text-black text-xs font-orbitron font-bold tracking-wider shadow-glow-pink transition-all neo-clip"
+                onClick={() => {
+                  setIsOpen(false);
+                  if (onHireClick) onHireClick();
+                }}
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-xl sm:rounded-full border border-cyber-pink text-cyber-pink hover:bg-cyber-pink hover:text-black text-xs font-orbitron font-bold tracking-wider shadow-glow-pink transition-all"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">TRANSMIT INQUIRY</span>
-                <span className="sm:hidden">CONTACT</span>
+                <span>TRANSMIT INQUIRY</span>
               </a>
             </div>
 
-            <div className="hidden md:flex items-center gap-2 pl-2 text-[10px] font-mono text-gray-400">
-              <Sparkles className="w-3 h-3 text-yellow-400" />
-              <span> HIRING ACCESS</span>
+            <div className="flex items-center justify-between md:justify-start gap-2 pt-1 sm:pt-0 sm:pl-2 border-t sm:border-t-0 border-white/10 text-[10px] font-mono text-gray-400">
+              <span className="flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3 text-yellow-400" />
+                <span>FAST-TRACK HIRING ACCESS</span>
+              </span>
+              <button
+                onClick={handleToggle}
+                aria-label="Collapse Recruiter Hub"
+                className="sm:hidden p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             <button
               onClick={handleToggle}
               aria-label="Collapse Recruiter Hub"
-              className="p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="hidden sm:block p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

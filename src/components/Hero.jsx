@@ -82,9 +82,9 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
   };
 
   return (
-    <section id="hero" className="min-h-screen relative flex items-center justify-center pt-28 pb-20 px-4">
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-cyber-cyan/10 blur-[140px] pointer-events-none" />
-      <div className="max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
+    <section id="hero" className="min-h-[calc(100vh-1rem)] relative flex items-center justify-center pt-24 pb-14 sm:pt-28 sm:pb-20 px-4 overflow-hidden">
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(520px,90vw)] h-[min(520px,90vw)] rounded-full bg-cyber-cyan/10 blur-[120px] sm:blur-[140px] pointer-events-none" />
+      <div className="w-full max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
         <motion.div
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -108,19 +108,19 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="font-orbitron text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight bg-gradient-to-r from-white via-cyber-cyan to-cyan-300 bg-clip-text text-transparent mb-3"
+          className="font-orbitron text-3xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight bg-gradient-to-r from-white via-cyber-cyan to-cyan-300 bg-clip-text text-transparent mb-2.5 sm:mb-3 break-words"
         >
           {displayName}
         </motion.h1>
 
-        <div className="h-9 flex items-center justify-center mb-5">
-          <span className="font-orbitron text-base sm:text-xl text-cyber-pink tracking-widest uppercase">
+        <div className="min-h-[2.25rem] flex items-center justify-center mb-4 sm:mb-5 px-2">
+          <span className="font-orbitron text-sm sm:text-xl text-cyber-pink tracking-widest uppercase">
             {displayText}
             <span className="animate-pulse text-cyber-cyan ml-0.5">|</span>
           </span>
         </div>
 
-        <p className="max-w-2xl text-gray-300 font-rajdhani text-base sm:text-lg leading-relaxed mb-8">
+        <p className="max-w-2xl text-gray-300 font-rajdhani text-sm sm:text-lg leading-relaxed mb-7 sm:mb-8 px-1">
           {displayBio}
         </p>
 
@@ -128,12 +128,12 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.55, delay: 0.2 }}
-          className="flex flex-wrap items-center justify-center gap-3.5 mb-10"
+          className="w-full max-w-sm sm:max-w-none flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 mb-8 sm:mb-10"
         >
           <a
             href="#contact"
             onClick={onHireClick}
-            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyan-400 text-black font-orbitron font-bold text-xs uppercase tracking-wider shadow-glow-cyan hover:scale-[1.03] hover:brightness-110 transition-all"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyan-400 text-black font-orbitron font-bold text-xs uppercase tracking-wider shadow-glow-cyan hover:scale-[1.03] hover:brightness-110 transition-all"
           >
             <Send className="w-4 h-4" />
             <span>Hire Me / Transmit Inquiry</span>
@@ -148,59 +148,61 @@ const Hero = ({ onHireClick, onResumeClick, profile: propProfile }) => {
                 onResumeClick();
               }
             }}
-            className="flex items-center gap-2 px-6 py-3.5 rounded-xl border border-cyber-pink/60 bg-cyber-pink/10 text-cyber-pink font-orbitron font-bold text-xs uppercase tracking-wider hover:bg-cyber-pink hover:text-black hover:shadow-glow-pink transition-all"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-cyber-pink/60 bg-cyber-pink/10 text-cyber-pink font-orbitron font-bold text-xs uppercase tracking-wider hover:bg-cyber-pink hover:text-black hover:shadow-glow-pink transition-all"
           >
             <Download className="w-4 h-4" />
             <span>Request Resume Dossier</span>
           </a>
         </motion.div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-orbitron">
+        <div className="w-full max-w-xl sm:max-w-none grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-orbitron">
           <a
             href={`mailto:${displayEmail}`}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-cyan/60 text-gray-300 hover:text-cyber-cyan transition-all"
+            className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl glass-panel hover:border-cyber-cyan/60 text-gray-300 hover:text-cyber-cyan transition-all min-w-0"
           >
-            <Mail className="w-3.5 h-3.5 text-cyber-cyan" />
-            <span>{displayEmail}</span>
+            <Mail className="w-3.5 h-3.5 text-cyber-cyan flex-shrink-0" />
+            <span className="truncate">{displayEmail}</span>
           </a>
           <a
             href={`tel:${displayPhone.replace(/[^0-9+]/g, '')}`}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-pink/60 text-gray-300 hover:text-cyber-pink transition-all"
+            className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl glass-panel hover:border-cyber-pink/60 text-gray-300 hover:text-cyber-pink transition-all"
           >
-            <Phone className="w-3.5 h-3.5 text-cyber-pink" />
+            <Phone className="w-3.5 h-3.5 text-cyber-pink flex-shrink-0" />
             <span>{displayPhone}</span>
           </a>
-          <a
-            href={displayGithub.startsWith('http') ? displayGithub : `https://${displayGithub}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-cyan/60 text-gray-300 hover:text-cyber-cyan transition-all"
-          >
-            <Github className="w-3.5 h-3.5 text-cyber-cyan" />
-            <span>{displayGithub.replace(/^https?:\/\/(www\.)?github\.com\/?/, '') || 'GitHub'}</span>
-            <ArrowUpRight className="w-3 h-3 opacity-60" />
-          </a>
-          <a
-            href={displayLinkedin.startsWith('http') ? displayLinkedin : `https://${displayLinkedin}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel hover:border-cyber-pink/60 text-gray-300 hover:text-cyber-pink transition-all"
-          >
-            <Linkedin className="w-3.5 h-3.5 text-cyber-pink" />
-            <span>LinkedIn</span>
-            <ArrowUpRight className="w-3 h-3 opacity-60" />
-          </a>
+          <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
+            <a
+              href={displayGithub.startsWith('http') ? displayGithub : `https://${displayGithub}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl glass-panel hover:border-cyber-cyan/60 text-gray-300 hover:text-cyber-cyan transition-all"
+            >
+              <Github className="w-3.5 h-3.5 text-cyber-cyan flex-shrink-0" />
+              <span className="truncate">{displayGithub.replace(/^https?:\/\/(www\.)?github\.com\/?/, '') || 'GitHub'}</span>
+              <ArrowUpRight className="w-3 h-3 opacity-60 flex-shrink-0" />
+            </a>
+            <a
+              href={displayLinkedin.startsWith('http') ? displayLinkedin : `https://${displayLinkedin}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl glass-panel hover:border-cyber-pink/60 text-gray-300 hover:text-cyber-pink transition-all"
+            >
+              <Linkedin className="w-3.5 h-3.5 text-cyber-pink flex-shrink-0" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-3 h-3 opacity-60 flex-shrink-0" />
+            </a>
+          </div>
         </div>
 
         <div
           onClick={handleBioScan}
-          className="mt-8 flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md cursor-pointer hover:border-cyber-green/50 transition-all"
+          className="mt-7 sm:mt-8 max-w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md cursor-pointer hover:border-cyber-green/50 transition-all"
         >
-          <div className={`w-2.5 h-2.5 rounded-full ${bioScanning ? 'bg-yellow-400 animate-ping' : 'bg-cyber-green shadow-glow-green'}`} />
-          <span className="font-orbitron text-[11px] text-gray-400">
-            BIOMETRIC STATUS: <strong className={bioScanning ? 'text-yellow-400' : 'text-cyber-green'}>{bioStatus}</strong>
+          <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${bioScanning ? 'bg-yellow-400 animate-ping' : 'bg-cyber-green shadow-glow-green'}`} />
+          <span className="font-orbitron text-[10px] sm:text-[11px] text-gray-400 truncate">
+            BIOMETRIC: <strong className={bioScanning ? 'text-yellow-400' : 'text-cyber-green'}>{bioStatus}</strong>
           </span>
-          <CheckCircle2 className="w-3.5 h-3.5 text-cyber-green" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-cyber-green flex-shrink-0" />
         </div>
       </div>
     </section>

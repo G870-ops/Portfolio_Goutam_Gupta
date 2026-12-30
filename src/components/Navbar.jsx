@@ -40,12 +40,12 @@ const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, prof
             : 'bg-transparent border-b border-white/[0.04] backdrop-blur-md'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center gap-4">
-          <a href="#hero" className="flex items-center gap-2.5 group">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyber-cyan/20 to-cyber-pink/20 border border-cyber-cyan/40 flex items-center justify-center text-cyber-cyan font-black text-sm shadow-glow-cyan group-hover:scale-105 transition-transform">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 flex justify-between items-center gap-2 sm:gap-4">
+          <a href="#hero" className="flex items-center gap-2 group min-w-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyber-cyan/20 to-cyber-pink/20 border border-cyber-cyan/40 flex items-center justify-center text-cyber-cyan font-black text-sm shadow-glow-cyan group-hover:scale-105 transition-transform flex-shrink-0">
               {logoName.charAt(0)}
             </span>
-            <span className="text-white font-black text-base sm:text-lg tracking-wider group-hover:text-cyber-cyan transition-colors">
+            <span className="text-white font-black text-sm sm:text-lg tracking-wider group-hover:text-cyber-cyan transition-colors truncate">
               {logoName}<span className="text-cyber-cyan">.DEV</span>
             </span>
           </a>
@@ -62,7 +62,7 @@ const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, prof
             ))}
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
             <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
               <button
                 onClick={() => setMatrixColor('#00f3ff')}
@@ -91,7 +91,7 @@ const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, prof
               onClick={onOpenBgStudio}
               aria-label="Customize Background"
               title="Customize background color, image or video"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-cyber-cyan/40 bg-cyber-cyan/10 text-cyber-cyan hover:bg-cyber-cyan hover:text-black font-semibold transition-all"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-cyber-cyan/40 bg-cyber-cyan/10 text-cyber-cyan hover:bg-cyber-cyan hover:text-black font-semibold transition-all"
             >
               <Palette className="w-3.5 h-3.5" />
               <span className="hidden md:inline">BG</span>
@@ -99,7 +99,7 @@ const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, prof
 
             <button
               onClick={onOpenAdmin}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-cyber-pink/50 bg-cyber-pink/10 text-cyber-pink hover:bg-cyber-pink hover:text-black font-semibold transition-all"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-cyber-pink/50 bg-cyber-pink/10 text-cyber-pink hover:bg-cyber-pink hover:text-black font-semibold transition-all"
             >
               <Shield className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">ADMIN</span>
@@ -116,18 +116,44 @@ const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, prof
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden px-4 pb-4 pt-2 border-t border-white/10 bg-[#050814]/95 backdrop-blur-xl">
+          <div className="lg:hidden px-4 pb-4 pt-3 border-t border-white/10 bg-[#050814]/95 backdrop-blur-xl space-y-3">
             <div className="grid grid-cols-2 gap-2 font-rajdhani text-sm font-semibold">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.06] text-gray-200 hover:text-cyber-cyan hover:border-cyber-cyan/40 transition-all text-center"
+                  className="px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-gray-200 hover:text-cyber-cyan hover:border-cyber-cyan/40 transition-all text-center"
                 >
                   {link.label.toUpperCase()}
                 </a>
               ))}
+            </div>
+            <div className="sm:hidden flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10">
+              <span className="text-[11px] font-orbitron text-gray-400">MATRIX THEME</span>
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={() => setMatrixColor('#00f3ff')}
+                  aria-label="Cyan Theme"
+                  className={`w-3.5 h-3.5 rounded-full bg-cyan-400 transition-transform ${
+                    matrixColor === '#00f3ff' ? 'scale-125 ring-2 ring-cyan-300/70' : 'opacity-60'
+                  }`}
+                />
+                <button
+                  onClick={() => setMatrixColor('#ff00ff')}
+                  aria-label="Pink Theme"
+                  className={`w-3.5 h-3.5 rounded-full bg-pink-500 transition-transform ${
+                    matrixColor === '#ff00ff' ? 'scale-125 ring-2 ring-pink-300/70' : 'opacity-60'
+                  }`}
+                />
+                <button
+                  onClick={() => setMatrixColor('#39ff14')}
+                  aria-label="Green Theme"
+                  className={`w-3.5 h-3.5 rounded-full bg-green-400 transition-transform ${
+                    matrixColor === '#39ff14' ? 'scale-125 ring-2 ring-green-300/70' : 'opacity-60'
+                  }`}
+                />
+              </div>
             </div>
           </div>
         )}

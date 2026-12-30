@@ -292,15 +292,15 @@ const Testimonials = () => {
       : '5.0';
 
   return (
-    <section id="testimonials" className="py-20 px-4 max-w-7xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">04</span>
-          <MessageSquare className="w-5 h-5 text-cyber-cyan flex-shrink-0" />
-          <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+    <section id="testimonials" className="py-14 sm:py-20 px-4 max-w-7xl mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 sm:mb-6">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex-shrink-0">04</span>
+          <MessageSquare className="w-5 h-5 text-cyber-cyan flex-shrink-0 hidden sm:block" />
+          <h2 className="font-orbitron text-xl sm:text-3xl font-bold uppercase tracking-wider text-white truncate">
             CLIENT_<span className="text-cyber-cyan text-glow-cyan">TRANSMISSIONS</span>
           </h2>
-          <span className="font-orbitron text-xs text-cyber-pink hidden md:inline ml-2">
+          <span className="font-orbitron text-xs text-cyber-pink hidden md:inline ml-2 flex-shrink-0">
             REAL_VERIFIED_FEEDBACK
           </span>
         </div>
@@ -398,21 +398,22 @@ const Testimonials = () => {
             )}
           </div>
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div className="mt-8 sm:mt-12 grid grid-cols-3 gap-2.5 sm:gap-4">
             {[
-              { label: 'REAL CLIENT REVIEWS', value: `${reviews.length}` },
-              { label: 'AVERAGE RATING', value: `${averageRating} ★` },
-              { label: 'SATISFACTION INDEX', value: '100%' },
+              { label: 'REVIEWS', fullLabel: 'REAL CLIENT REVIEWS', value: `${reviews.length}` },
+              { label: 'AVG RATING', fullLabel: 'AVERAGE RATING', value: `${averageRating} ★` },
+              { label: 'SATISFACTION', fullLabel: 'SATISFACTION INDEX', value: '100%' },
             ].map((stat) => (
               <div
-                key={stat.label}
-                className="glass-panel rounded p-4 text-center border border-white/10 hover:border-cyber-cyan transition-colors"
+                key={stat.fullLabel}
+                className="glass-panel rounded-xl p-3 sm:p-4 text-center border border-white/10 hover:border-cyber-cyan transition-colors"
               >
-                <div className="font-orbitron text-2xl font-black text-cyber-cyan text-glow-cyan">
+                <div className="font-orbitron text-lg sm:text-2xl font-black text-cyber-cyan text-glow-cyan">
                   {stat.value}
                 </div>
-                <div className="font-orbitron text-[10px] text-gray-400 mt-1 tracking-wider">
-                  {stat.label}
+                <div className="font-orbitron text-[9px] sm:text-[10px] text-gray-400 mt-1 tracking-wider">
+                  <span className="sm:hidden">{stat.label}</span>
+                  <span className="hidden sm:inline">{stat.fullLabel}</span>
                 </div>
               </div>
             ))}
@@ -427,7 +428,7 @@ const Testimonials = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-lg bg-[#070914] border border-cyber-cyan/50 rounded-lg shadow-2xl overflow-hidden flex flex-col"
+              className="w-full max-w-lg max-h-[92vh] bg-[#070914] border border-cyber-cyan/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
               <div className="px-5 py-3.5 bg-cyan-950/20 border-b border-cyber-cyan/30 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-cyber-cyan font-orbitron font-bold text-xs sm:text-sm tracking-wider">
@@ -442,7 +443,7 @@ const Testimonials = () => {
                 </button>
               </div>
 
-              <form onSubmit={handleSubmitReview} className="p-5 sm:p-6 space-y-4">
+              <form onSubmit={handleSubmitReview} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
                 {formStatus.success && (
                   <div className="p-3 rounded bg-emerald-950/80 border border-cyber-green text-cyber-green text-xs font-orbitron flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 flex-shrink-0" />

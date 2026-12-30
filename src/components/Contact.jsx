@@ -62,10 +62,10 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 max-w-4xl mx-auto">
-      <div className="flex items-center gap-4 mb-6">
+    <section id="contact" className="py-14 sm:py-20 px-4 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
         <span className="font-mono text-xs text-cyber-cyan/70 px-2.5 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20">07</span>
-        <h2 className="font-orbitron text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white">
+        <h2 className="font-orbitron text-xl sm:text-3xl font-bold uppercase tracking-wider text-white">
           DISPATCH_<span className="text-cyber-cyan text-glow-cyan">TELEMETRY</span>
         </h2>
         <div className="flex-grow h-[1px] bg-gradient-to-r from-cyber-cyan/40 to-transparent" />
@@ -74,11 +74,11 @@ const Contact = () => {
         </span>
       </div>
 
-      <p className="text-gray-400 font-rajdhani text-base mb-8">
+      <p className="text-gray-400 font-rajdhani text-sm sm:text-base mb-6 sm:mb-8">
         Have a project idea, engineering collaboration, or employment opportunity? Send an encrypted transmission directly into Goutam Gupta's MongoDB pipeline.
       </p>
 
-      <div className="surface-card p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      <div className="surface-card p-5 sm:p-10 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 left-0 w-32 h-[2px] bg-cyber-cyan shadow-glow-cyan" />
         <div className="absolute top-0 right-0 w-32 h-[2px] bg-cyber-pink shadow-glow-pink" />
 

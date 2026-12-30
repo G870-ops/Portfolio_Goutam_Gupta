@@ -5,11 +5,18 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-[#03050a] text-[#e5e7eb] font-rajdhani overflow-x-hidden antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 }
 
@@ -49,6 +56,15 @@
   .surface-card:hover {
     border-color: rgba(0, 243, 255, 0.38);
     box-shadow: 0 16px 40px -12px rgba(0, 243, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 

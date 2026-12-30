@@ -5,7 +5,7 @@ const Footer = ({ onOpenAdmin, profile }) => {
   const brandName = profile?.name ? profile.name.trim().toUpperCase() : 'GOUTAM GUPTA';
 
   return (
-    <footer className="mt-20 border-t border-white/10 bg-[#020308]/90 backdrop-blur-xl py-10 pb-20 sm:pb-12 px-4 font-orbitron text-xs text-gray-400 relative z-10">
+    <footer className="mt-14 sm:mt-20 border-t border-white/10 bg-[#020308]/90 backdrop-blur-xl py-10 pb-24 sm:pb-14 px-4 font-orbitron text-xs text-gray-400 relative z-10">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
           <p className="text-white font-bold tracking-wider mb-1">
