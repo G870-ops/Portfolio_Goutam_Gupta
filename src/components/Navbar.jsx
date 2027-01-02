@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Shield, Menu, X, Palette } from 'lucide-react';
+import { Shield, Menu, X, Palette, Download } from 'lucide-react';
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -10,7 +10,7 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ];
 
-const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, profile }) => {
+const Navbar = ({ onOpenAdmin, onOpenBgStudio, canInstallApp, onInstallApp, matrixColor, setMatrixColor, profile }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -86,6 +86,18 @@ const Navbar = ({ onOpenAdmin, onOpenBgStudio, matrixColor, setMatrixColor, prof
                 }`}
               />
             </div>
+
+            {canInstallApp && (
+              <button
+                onClick={onInstallApp}
+                aria-label="Install Web App"
+                title="Install portfolio as an app"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-cyber-green/50 bg-cyber-green/10 text-cyber-green hover:bg-cyber-green hover:text-black font-semibold transition-all"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">APP</span>
+              </button>
+            )}
 
             <button
               onClick={onOpenBgStudio}

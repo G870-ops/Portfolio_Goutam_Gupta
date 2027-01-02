@@ -40,6 +40,7 @@ function App() {
   const [bgSettings, setBgSettings] = useState(() => loadBgSettings());
   const [uploadedMediaSrc, setUploadedMediaSrc] = useState('');
   const [bgRuntimeError, setBgRuntimeError] = useState('');
+  const [installPrompt, setInstallPrompt] = useState(null);
   const objectUrlRef = useRef('');
 
   const revokeObjectUrl = useCallback(() => {
@@ -294,6 +295,27 @@ function App() {
   };
 
   useEffect(() => {
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const onAppInstalled = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = useCallback(async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice.catch(() => {});
+    setInstallPrompt(null);
+  }, [installPrompt]);
+
+  useEffect(() => {
     fetchProjects();
     fetchSkills();
     fetchProfile();
@@ -318,6 +340,8 @@ function App() {
       <Navbar
         onOpenAdmin={() => setAdminOpen(true)}
         onOpenBgStudio={() => setBgStudioOpen(true)}
+        canInstallApp={Boolean(installPrompt)}
+        onInstallApp={handleInstallApp}
         matrixColor={bgSettings.matrixColor}
         setMatrixColor={setMatrixColor}
         profile={profile}
